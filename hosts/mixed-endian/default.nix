@@ -11,5 +11,5 @@
     # ../../modules/nixos/sway.nix
   ];
 
-  networking.hostName = "laptop";
+  networking.hostName = "mixed-endian";
 }

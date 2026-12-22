@@ -70,19 +70,14 @@
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     git
-    neovim
     wget
     curl
     tree
-    ripgrep
-    fd
-    jq
     unzip
     zip
     pciutils
     usbutils
     htop
-    btop
   ];
   
   nix.settings.experimental-features = [

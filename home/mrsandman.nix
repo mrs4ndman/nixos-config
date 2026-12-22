@@ -16,21 +16,11 @@
   programs.home-manager.enable = true;
 
   home.packages = with pkgs; [
-    git
-    wget
-    curl
-    tree
     firefox
-    vim
     neovim
     ripgrep
     fd
     jq
-    unzip
-    zip
-    pciutils
-    usbutils
-    htop
     btop
   ];
 }

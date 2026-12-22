@@ -9,7 +9,7 @@
     shellAliases = {
       ll = "ls -lah";
       la = "ls -A";
-      nrl = "sudo nixos-rebuild switch --flake ~/Gitchub/nixos-config#laptop";
+      mixed-endian = "sudo nixos-rebuild switch --flake ~/Gitchub/nixos-config#mixed-endian";
       update = "nix flake update ~/Gitchub/nixos-config";
     };
 
@@ -18,9 +18,8 @@
     export VISUAL="nvim"
     HISTSIZE=20000
     HISTFILESIZE=40000
-    HISTCONTROL=ignorebhot:erasedups
+    HISTCONTROL=ignoreboth:erasedups
 
-    shopt -s histappend
     shopt -s autocd
     shopt -s checkwinsize
     shopt -s histappend
