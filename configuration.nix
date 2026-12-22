@@ -9,14 +9,15 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./hosts/laptop
     ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-
   boot.initrd.luks.devices."luks-c4245561-ff2b-488f-9670-2dd66764effc".device = "/dev/disk/by-uuid/c4245561-ff2b-488f-9670-2dd66764effc";
-  networking.hostName = "mixed-endian"; # Define your hostname.
+
+  # networking.hostName = "mixed-endian"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -24,7 +25,7 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
-  networking.networkmanager.enable = true;
+  # networking.networkmanager.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Madrid";
@@ -54,12 +55,12 @@
   console.keyMap = "es";
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."mrsandman" = {
-    isNormalUser = true;
-    description = "MrSandman";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
-  };
+  # users.users."mrsandman" = {
+  #   isNormalUser = true;
+  #   description = "MrSandman";
+  #   extraGroups = [ "networkmanager" "wheel" ];
+  #   packages = with pkgs; [];
+  # };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
