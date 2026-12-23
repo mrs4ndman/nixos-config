@@ -6,6 +6,7 @@
     ../modules/home/git.nix
     ../modules/home/terminal.nix
     ../modules/home/sway.nix
+    ../modules/home/waybar.nix
   ];
 
   home.username = "mrsandman";
@@ -18,6 +19,7 @@
   home.packages = with pkgs; [
     firefox
     neovim
+    nerd-fonts.jetbrains-mono
     ripgrep
     fd
     jq

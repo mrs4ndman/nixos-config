@@ -9,7 +9,7 @@
     shellAliases = {
       ll = "ls -lah";
       la = "ls -A";
-      mixed-endian = "sudo nixos-rebuild switch --flake ~/Gitchub/nixos-config#mixed-endian";
+      nrl = "sudo nixos-rebuild switch --flake ~/Gitchub/nixos-config#mixed-endian";
       update = "nix flake update ~/Gitchub/nixos-config";
     };
 

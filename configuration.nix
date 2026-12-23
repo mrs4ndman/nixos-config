@@ -9,7 +9,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./hosts/laptop
+      ./hosts/mixed-endian
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -17,7 +17,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices."luks-c4245561-ff2b-488f-9670-2dd66764effc".device = "/dev/disk/by-uuid/c4245561-ff2b-488f-9670-2dd66764effc";
 
-  # networking.hostName = "mixed-endian"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
