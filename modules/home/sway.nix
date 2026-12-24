@@ -4,13 +4,33 @@
   wayland.windowManager.sway = {
     enable = true;
     package = null;
+    wrapperFeatures.gtk = true;
 
     config = {
+      output = {
+      	"eDP-2" = {
+	  scale = "1.25";
+	};
+      };
+
+      fonts = {
+        names = [ "JetBrainsMono Nerd Font" ];
+        size = 11.0;
+      };
+
       modifier = "Mod4";
       terminal = "kitty";
       bars = [];
 
       input = {
+	"type:touchpad" = {
+	  tap = "enabled";
+	  dwt = "enabled";
+	  natural_scroll = "enabled";
+	  middle_emulation = "enabled";
+	  accel_profile = "flat";
+	  click_method = "clickfinger";
+	};
         "*" = {
 	  xkb_layout = "es";
 	  # xkb_variant = "";
@@ -152,7 +172,6 @@
 
   home.packages = with pkgs; [
     # Terminal y herramientas
-    tmux
     bluetui
 
     # Aplicaciones

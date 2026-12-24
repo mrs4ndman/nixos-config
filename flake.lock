@@ -40,7 +40,21 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "rose-pine-tmux": "rose-pine-tmux"
+      }
+    },
+    "rose-pine-tmux": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798109332,
+        "narHash": "sha256-3QlKMiMh8bPDTNja9ZomDbo8rZsJ/1L+sZ8URv2ZIoo=",
+        "path": "/home/mrsandman/Gitchub/tmux",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/mrsandman/Gitchub/tmux",
+        "type": "path"
       }
     }
   },

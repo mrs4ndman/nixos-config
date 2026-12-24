@@ -17,6 +17,7 @@
 
 	modules-center = [
 	  "custom/player"
+	  "clock"
 	];
 	
 	modules-right = [
@@ -24,9 +25,9 @@
 	  "pulseaudio"
 	  "battery"
 	  "memory"
+	  "bluetooth"
 	  "network#wifi"
 	  "network#ethernet"
-	  "clock"
 	];
 
 	"sway/workspaces" = {
@@ -71,6 +72,12 @@
 	    critical = 20;
 	  };
 	  tooltip = true;
+	};
+
+	bluetooth = {
+	  format = "BT {status}";
+	  format-connected = "BT {device_alias}";
+	  on-click = "kitty bluetui";
 	};
 
 	memory = {

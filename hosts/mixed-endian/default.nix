@@ -7,8 +7,8 @@
     ../../modules/nixos/sway.nix
     ../../modules/nixos/virtualbox.nix
     ../../modules/nixos/audio.nix
+    ../../modules/nixos/bluetooth.nix
     # ../../modules/nixos/boot.nix
-    # ../../modules/nixos/bluetooth.nix
     # ../../modules/nixos/graphics.nix
   ];
 

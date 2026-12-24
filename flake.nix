@@ -6,6 +6,10 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rose-pine-tmux = {
+      url = "path:/home/mrsandman/Gitchub/tmux";
+      flake = false;
+    };
   };
 
   outputs = inputs@{ nixpkgs, home-manager, ...}: {
@@ -23,7 +27,7 @@
 	{
 	  home-manager.useGlobalPkgs = true;
 	  home-manager.useUserPackages = true;
-
+	  home-manager.extraSpecialArgs = { inherit inputs; };
 	  home-manager.users.mrsandman = import ./home/mrsandman.nix;
 
 	}
