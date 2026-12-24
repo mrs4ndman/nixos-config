@@ -5,7 +5,10 @@
     ../modules/home/btop.nix
     ../modules/home/development.nix
     ../modules/home/git.nix
+    ../modules/home/kitty.nix
     ../modules/home/shell.nix
+    ../modules/home/ssh.nix
+    ../modules/home/starship.nix
     ../modules/home/sway.nix
     ../modules/home/terminal.nix
     ../modules/home/tmux.nix

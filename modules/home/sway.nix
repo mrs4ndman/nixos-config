@@ -42,13 +42,11 @@
       };
 
       window = {
+	border = 2;
+	titlebar = false;
         commands = [
 	  {
 	    criteria = { app_id = "firefox"; };
-	    command = "border none";
-	  }
-	  {
-	    criteria = { app_id = "kitty"; };
 	    command = "border none";
 	  }
           {
