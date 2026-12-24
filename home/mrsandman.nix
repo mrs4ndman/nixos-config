@@ -1,13 +1,16 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
-    ../modules/home/shell.nix
+    ../modules/home/btop.nix
+    ../modules/home/development.nix
     ../modules/home/git.nix
-    ../modules/home/terminal.nix
+    ../modules/home/shell.nix
     ../modules/home/sway.nix
-    ../modules/home/waybar.nix
+    ../modules/home/terminal.nix
     ../modules/home/tmux.nix
+    ../modules/home/waybar.nix
+    inputs.nvim-conf.homeManagerModules.default
   ];
 
   home.username = "mrsandman";
@@ -19,13 +22,12 @@
 
   home.packages = with pkgs; [
     bluetui
-    btop
-    fd
     firefox
     jq
-    neovim
+    lua-language-server
     nerd-fonts.jetbrains-mono
-    ripgrep
+    openssl
+    stylua
   ];
 
   home.sessionVariables = {

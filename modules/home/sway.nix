@@ -4,6 +4,7 @@
   wayland.windowManager.sway = {
     enable = true;
     package = null;
+    systemd.enable = true;
     wrapperFeatures.gtk = true;
 
     config = {
@@ -16,6 +17,53 @@
       fonts = {
         names = [ "JetBrainsMono Nerd Font" ];
         size = 11.0;
+      };
+
+      gaps = {
+        outer = 3;
+        inner = 3;
+      };
+
+      colors = {
+        focused = {
+          border = "#0037AA";
+          background = "#0037AA";
+          text = "#ffffff";
+          indicator = "#2e9ef4";
+          childBorder = "#285577";
+        };
+        # focusedInactive = {
+        #   border = "#0037AA";
+        #   background = "#0037AA";
+        #   text = "#ffffff";
+        #   indicator = "#2e9ef4";
+        #   childBorder = "#285577";
+        # };
+      };
+
+      window = {
+        commands = [
+	  {
+	    criteria = { app_id = "firefox"; };
+	    command = "border none";
+	  }
+	  {
+	    criteria = { app_id = "kitty"; };
+	    command = "border none";
+	  }
+          {
+            criteria = { class = "Psensor"; };
+            command = "floating enable, move to workspace number 5";
+          }
+          {
+            criteria = { class = "discord"; };
+            command = "move to workspace number 4";
+          }
+          {
+            criteria = { title = "Spotify"; };
+            command = "move to workspace number 4";
+          }
+	];
       };
 
       modifier = "Mod4";
@@ -38,7 +86,10 @@
       };
 
       keybindings = {
-        # Focus
+        # Window actions
+        "Mod4+q" = "kill";        
+
+	# Focus
 	"Mod4+h" = "focus left";
 	"Mod4+j" = "focus down";
 	"Mod4+k" = "focus up";
@@ -134,8 +185,8 @@
 	"Mod4+Shift+b" = "exec kitty bluetui";
 
 	## Application launchers
-	"Mod4+d" = "exec wofi --show drun";
-	"Mod4+a" = "exec wofi --show run";
+	"Mod4+a" = "exec wofi --show drun";
+	"Mod4+d" = "exec wofi --show run";
 
 	## Session
 	"Mod4+Shift+e" = "exec swaymsg exit";
@@ -187,7 +238,7 @@
     brightnessctl
     playerctl
     wl-clipboard
-    grim
-    slurp
+    # grim
+    # slurp
   ];
 }

@@ -7,7 +7,7 @@
 
 ```bash
 sudo nixos-rebuild switch \
-    --flake ~/clone-dir/nixos-config#laptop
+    --flake ~/clone-dir/nixos-config#mixed-endian
 ```
 
 ## Updating dependencies

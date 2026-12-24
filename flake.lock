@@ -37,10 +37,26 @@
         "type": "github"
       }
     },
+    "nvim-conf": {
+      "locked": {
+        "lastModified": 1798118642,
+        "narHash": "sha256-lxQzKZ6sTYnRqN6LfL0dnPZWWnHra8JEoi857nE0ORk=",
+        "owner": "mrs4ndman",
+        "repo": "nvim-conf",
+        "rev": "f94799087e4446b550a6c690870209ea9e175c9d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mrs4ndman",
+        "repo": "nvim-conf",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "nvim-conf": "nvim-conf",
         "rose-pine-tmux": "rose-pine-tmux"
       }
     },
