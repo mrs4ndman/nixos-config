@@ -1,8 +1,17 @@
-{ ... }:
+{ config, ... }:
 
 {
   services.ssh-agent = {
     enable = true;
+  };
+
+  programs.keychain = {
+    enable = true;
+    enableBashIntegration = true;
+    keys = [
+      "${config.home.homeDirectory}/.ssh/keys/gh-mrs4ndman"
+      "${config.home.homeDirectory}/.ssh/keys/lil-guy"
+    ];
   };
 
   programs.ssh = {
