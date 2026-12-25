@@ -13,5 +13,9 @@
     networkmanagerapplet
     # Fetching system info
     fastfetch
+    # Knowledge vault
+    obsidian
+    # Social Media™
+    discord
   ];
 }

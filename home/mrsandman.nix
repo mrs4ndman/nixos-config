@@ -4,6 +4,7 @@
   imports = [
     ../modules/home/bash.nix
     ../modules/home/btop.nix
+    ../modules/home/cava.nix
     ../modules/home/development/go.nix
     ../modules/home/development/rust.nix
     ../modules/home/development/tools.nix

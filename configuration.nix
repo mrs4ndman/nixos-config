@@ -2,20 +2,20 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
-
+{ pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./hosts/mixed-endian
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./hosts/mixed-endian
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.initrd.luks.devices."luks-c4245561-ff2b-488f-9670-2dd66764effc".device = "/dev/disk/by-uuid/c4245561-ff2b-488f-9670-2dd66764effc";
+  boot.initrd.luks.devices."luks-c4245561-ff2b-488f-9670-2dd66764effc".device =
+    "/dev/disk/by-uuid/c4245561-ff2b-488f-9670-2dd66764effc";
 
   ## ROG SETUP
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -86,7 +86,9 @@
   # };
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+  };
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -102,7 +104,7 @@
     usbutils
     htop
   ];
-  
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

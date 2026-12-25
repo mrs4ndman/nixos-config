@@ -1,11 +1,18 @@
-{ ... }:
+{ pkgs, ... }:
 
+let
+  sddmAstronaut = pkgs.sddm-astronaut.override {
+    embeddedTheme = "astronaut";
+  };
+in
 {
   security.polkit.enable = true;
+
   programs.sway = {
     enable = true;
     extraOptions = [ "--unsupported-gpu" ];
   };
+
   environment.sessionVariables = {
     MOZ_ENABLE_WAYLAND = "1";
   };
@@ -17,11 +24,15 @@
   };
 
   services.displayManager = {
-    enable = true;
     defaultSession = "sway";
     sddm = {
       enable = true;
       wayland.enable = true;
+      package = pkgs.kdePackages.sddm;
+      theme = "sddm-astronaut-theme";
+      extraPackages = [ pkgs.kdePackages.qtmultimedia ];
     };
   };
+
+  environment.systemPackages = [ sddmAstronaut ];
 }

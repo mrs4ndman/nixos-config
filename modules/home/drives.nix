@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   services.udiskie = {
@@ -6,4 +6,8 @@
     # Optional: system tray and desktop notifications
     tray = "auto";
   };
+
+  home.packages = with pkgs; [
+    nautilus
+  ];
 }

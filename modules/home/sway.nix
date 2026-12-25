@@ -166,13 +166,20 @@
         # Resize mode
         "Mod4+Return" = "mode resize";
 
-        # Brightness
+        # Brightness, LEDs & fan speed
         "XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
         "XF86MonBrightnessDown" = "exec brightnessctl set 5%-";
 
         "XF86AudioRaiseVolume" = "exec wpctl set-volume -1 1.0 @DEFAULT_AUDIO_SINK@ 5%+";
         "XF86AudioLowerVolume" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
         "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+
+        "XF86KbdBrightnessDown" = "exec asusctl -p";
+        "XF86KbdBrightnessUp" = "exec asusctl -n";
+
+        "XF86Launch1" = "exec rog-control-center";
+        "XF86Launch4" = "exec asusctl profile next && pkill -RTMIN+8 waybar";
+
 
         # Application shortcuts
         ## Terminal and tmux
@@ -228,11 +235,6 @@
 
   home.packages = with pkgs; [
 
-    # Aplicaciones
-    discord
-    nautilus
-    obsidian
-
     # Sway + Wayland
     waybar
     wofi
@@ -241,7 +243,5 @@
     brightnessctl
     playerctl
     wl-clipboard
-    # grim
-    # slurp
   ];
 }

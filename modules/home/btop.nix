@@ -4,7 +4,6 @@
   programs.btop = {
     enable = true;
 
-    # Necesario para leer métricas de tu gráfica NVIDIA (y la integrada si es Intel/AMD)
     package = pkgs.btop-cuda;
 
     themes = {
