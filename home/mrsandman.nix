@@ -3,7 +3,8 @@
 {
   imports = [
     ../modules/home/btop.nix
-    ../modules/home/development.nix
+    ../modules/home/development/tools.nix
+    ../modules/home/development/rust.nix
     ../modules/home/git.nix
     ../modules/home/kitty.nix
     ../modules/home/networking.nix
