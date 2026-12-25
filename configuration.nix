@@ -17,6 +17,22 @@
   boot.initrd.luks.devices."luks-c4245561-ff2b-488f-9670-2dd66764effc".device =
     "/dev/disk/by-uuid/c4245561-ff2b-488f-9670-2dd66764effc";
 
+  boot.consoleLogLevel = 3;
+  boot.kernelParams = [
+    "quiet"
+    "splash"
+  ];
+
+  boot.plymouth = {
+    enable = true;
+    theme = "bgrt";
+    # Optional scaling for HiDPI displays:
+    extraConfig = ''
+      [Daemon]
+      DeviceTimeout=1
+      DeviceScale=2
+    '';
+  };
   ## ROG SETUP
   boot.kernelPackages = pkgs.linuxPackages_latest;
 

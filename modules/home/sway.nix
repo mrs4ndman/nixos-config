@@ -59,13 +59,13 @@
           }
           {
             criteria = {
-              class = "discord";
+              app_id = "discord";
             };
             command = "move to workspace number 4";
           }
           {
             criteria = {
-              title = "Spotify";
+              app_id = "Spotify";
             };
             command = "move to workspace number 4";
           }
