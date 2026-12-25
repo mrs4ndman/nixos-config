@@ -11,6 +11,7 @@
     ../modules/home/kitty.nix
     ../modules/home/misc.nix
     ../modules/home/networking.nix
+    ../modules/home/rog.nix
     ../modules/home/ssh.nix
     ../modules/home/starship.nix
     ../modules/home/sway.nix

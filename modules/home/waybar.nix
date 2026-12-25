@@ -18,6 +18,7 @@
 
 	modules-center = [
 	  "custom/player"
+	  "custom/asus-profile"
 	  "clock"
 	];
 	
@@ -48,10 +49,12 @@
 	  tooltip = false;
 	};
 
-	backlight = {
-	  device = "amdgpu_b12";
-	  format = "B {percent}%";
-	  tooltip = false;
+	"custom/asus-profile" = {
+	  backlight = {
+	    device = "amdgpu_b12";
+	    format = "B {percent}%";
+	    tooltip = false;
+	  };
 	};
 
 	pulseaudio = {

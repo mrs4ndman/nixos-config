@@ -17,14 +17,38 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.luks.devices."luks-c4245561-ff2b-488f-9670-2dd66764effc".device = "/dev/disk/by-uuid/c4245561-ff2b-488f-9670-2dd66764effc";
 
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  ## ROG SETUP
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  services.asusd = {
+    enable = true;
+  };
 
-  # Enable networking
-  # networking.networkmanager.enable = true;
+  services.supergfxd.enable = true;
+  systemd.services.supergfxd.path = [ pkgs.pciutils ];
+
+  ## Graphics
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    powerManagement.finegrained = true;
+    open = true;
+    prime = {
+      offload = {
+        enable = true;
+        enableOffloadCmd = true;
+      };
+      amdgpuBusId = "PCI:5:0:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/Madrid";
