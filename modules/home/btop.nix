@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   programs.btop = {
@@ -8,18 +8,24 @@
     package = pkgs.btop-cuda;
 
     themes = {
-      rose-pine = builtins.readFile (pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/rose-pine/btop/refs/heads/main/rose-pine.theme";
-	sha256 = "sha256-CIZ1OHsLNmXwQkrGslB0jezY8jh6Cs+CG8j0eoDP0sY";
-      });
-      rose-pine-dawn = builtins.readFile (pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/rose-pine/btop/refs/heads/main/rose-pine-dawn.theme";
-	sha256 = "sha256-nFhj/v4szOUuBu/Aydem8fdTh+DexQRSuwu7ViZnQ6w";
-      });
-      rose-pine-moon = builtins.readFile (pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/rose-pine/btop/refs/heads/main/rose-pine-moon.theme";
-	sha256 = "sha256-iJNhWAQ6xzl6EsI0wWxtN14/KqZ7YWZFJaqFOZjLO8g";
-      });
+      rose-pine = builtins.readFile (
+        pkgs.fetchurl {
+          url = "https://raw.githubusercontent.com/rose-pine/btop/refs/heads/main/rose-pine.theme";
+          sha256 = "sha256-CIZ1OHsLNmXwQkrGslB0jezY8jh6Cs+CG8j0eoDP0sY";
+        }
+      );
+      rose-pine-dawn = builtins.readFile (
+        pkgs.fetchurl {
+          url = "https://raw.githubusercontent.com/rose-pine/btop/refs/heads/main/rose-pine-dawn.theme";
+          sha256 = "sha256-nFhj/v4szOUuBu/Aydem8fdTh+DexQRSuwu7ViZnQ6w";
+        }
+      );
+      rose-pine-moon = builtins.readFile (
+        pkgs.fetchurl {
+          url = "https://raw.githubusercontent.com/rose-pine/btop/refs/heads/main/rose-pine-moon.theme";
+          sha256 = "sha256-iJNhWAQ6xzl6EsI0wWxtN14/KqZ7YWZFJaqFOZjLO8g";
+        }
+      );
     };
 
     settings = {
@@ -115,4 +121,3 @@
     };
   };
 }
- 

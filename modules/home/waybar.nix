@@ -13,6 +13,7 @@
 	modules-left = [
 	  "sway/workspaces"	
 	  "sway/window"	
+	  "tray"
 	];
 
 	modules-center = [
@@ -113,4 +114,5 @@
       };
     };
   };
+  services.network-manager-applet.enable = true;
 }

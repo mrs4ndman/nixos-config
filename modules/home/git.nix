@@ -1,4 +1,4 @@
-{ pkgs,... }:
+{ pkgs, ... }:
 
 {
   programs.gpg.enable = true;
@@ -33,7 +33,6 @@
         name = "MrSandman";
         email = "121260905+mrs4ndman@users.noreply.github.com";
       };
-
 
       core = {
         editor = "nvim";

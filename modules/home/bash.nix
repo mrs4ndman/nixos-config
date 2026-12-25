@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   # Env vars
@@ -27,13 +27,18 @@
     enable = true;
     enableBashIntegration = true;
     defaultCommand = ''rg --files --hidden -g "!.git"'';
-    defaultOptions = [ "-m" "--height 40%" "--border" ];
+    defaultOptions = [
+      "-m"
+      "--height 40%"
+      "--border"
+    ];
   };
 
   programs.bat = {
     enable = true;
     extraPackages = with pkgs.bat-extras; [ batpipe ];
   };
+
   programs.readline = {
     enable = true;
     variables = {
@@ -45,7 +50,10 @@
     enable = true;
     enableCompletion = true;
 
-    historyControl = [ "ignoreboth" "erasedups" ];
+    historyControl = [
+      "ignoreboth"
+      "erasedups"
+    ];
     historySize = 20000;
     historyFileSize = 40000;
 
@@ -112,7 +120,7 @@
       syncerr = "find -name '*.sync-*'";
       vls = "watch -n 0.1 ls -la";
       wut = "whatis";
-     
+
       # Multi-program / utility aliases
       af = "alias | fzf";
       fv = ''file=$(fd --hidden | fzf); if [ -n "$file" ]; then nvim "$file"; fi'';
@@ -213,7 +221,7 @@
       function mkcd() {
         mkdir -p "$1" && cd "$1" || return
       }
-      
+
       function tns () { 
         tmux new-session -ds "$1" && tmux switch-client -t "$1"
       }
@@ -234,4 +242,3 @@
     '';
   };
 }
-
