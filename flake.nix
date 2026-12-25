@@ -6,7 +6,6 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nvim-conf.url = "github:mrs4ndman/nvim-conf";
     rose-pine-tmux = {
       url = "path:/home/mrsandman/Gitchub/tmux";
       flake = false;

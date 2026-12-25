@@ -8,10 +8,12 @@
     ../modules/home/development/go.nix
     ../modules/home/development/rust.nix
     ../modules/home/development/tools.nix
+    ../modules/home/drives.nix
     ../modules/home/git.nix
     ../modules/home/kitty.nix
     ../modules/home/misc.nix
     ../modules/home/networking.nix
+    ../modules/home/neovim.nix
     ../modules/home/rog.nix
     ../modules/home/ssh.nix
     ../modules/home/starship.nix
@@ -19,7 +21,7 @@
     ../modules/home/tmux.nix
     ../modules/home/tools.nix
     ../modules/home/waybar.nix
-    inputs.nvim-conf.homeManagerModules.default
+    ../modules/home/wofi.nix
   ];
 
   home.username = "mrsandman";

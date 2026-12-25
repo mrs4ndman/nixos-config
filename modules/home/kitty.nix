@@ -3,6 +3,7 @@
 {
   programs.kitty = {
     enable = true;
+    shellIntegration.mode = "no-cursor";
 
     # Replaces: font_family, font_size, bold_font, italic_font, bold_italic_font
     font = {
