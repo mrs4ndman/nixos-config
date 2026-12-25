@@ -11,6 +11,7 @@
     keys = [
       "${config.home.homeDirectory}/.ssh/keys/gh-mrs4ndman"
       "${config.home.homeDirectory}/.ssh/keys/lil-guy"
+      "29CC3FC239C43F13"
     ];
   };
 

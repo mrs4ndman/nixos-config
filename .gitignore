@@ -10,3 +10,6 @@ result-*
 # Local secrets
 .env
 .env.*
+
+# Organization files
+TODO.md

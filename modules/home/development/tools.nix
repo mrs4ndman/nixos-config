@@ -5,6 +5,11 @@
     nil # Nix LSP
   ];
 
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   programs.vscode = {
     enable = true;
     package = pkgs.vscode.fhsWithPackages (

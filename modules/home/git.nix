@@ -5,7 +5,7 @@
   services.gpg-agent = {
     enable = true;
     defaultCacheTtl = 28800;
-    maxCacheTtl = 86400;   
+    maxCacheTtl = 86400;
     pinentry.package = pkgs.pinentry-qt;
   };
 
