@@ -2,118 +2,118 @@
 {
   programs.waybar = {
     enable = true;
-    
+
     settings = {
       mainBar = {
         layer = "top";
-	position = "top";
-	height = 30;
-	spacing = 8;
+        position = "top";
+        height = 30;
+        spacing = 8;
 
-	modules-left = [
-	  "sway/workspaces"	
-	  "sway/window"	
-	  "tray"
-	];
+        modules-left = [
+          "sway/workspaces"
+          "sway/window"
+        ];
 
-	modules-center = [
-	  "custom/player"
-	  "custom/asus-profile"
-	  "clock"
-	];
-	
-	modules-right = [
-	  "backlight"
-	  "pulseaudio"
-	  "battery"
-	  "memory"
-	  "bluetooth"
-	  "network#wifi"
-	  "network#ethernet"
-	];
+        modules-center = [
+          "custom/player"
+          # "custom/asus-profile"
+          "clock"
+        ];
 
-	"sway/workspaces" = {
-	  disable-scroll = true;
-	  all-outputs = true;
-	};
+        modules-right = [
+          "backlight"
+          "pulseaudio"
+          "battery"
+          "memory"
+          "bluetooth"
+          "network#wifi"
+          "network#ethernet"
+          "tray"
+        ];
 
-	"sway/window" = {
-	  max-length = 50;
-	};
+        "sway/workspaces" = {
+          disable-scroll = true;
+          all-outputs = true;
+        };
 
-	"custom/player" = {
-	  exec = "playerctl --player=presto metadata --format='>_< | P {{title}} < {{artist}}' 2>/dev/null || printf 'Nothing playing'";
-	  interval = 2;
-	  format = "{}";
-	  max-length = 70;
-	  tooltip = false;
-	};
+        "sway/window" = {
+          max-length = 50;
+        };
 
-	"custom/asus-profile" = {
-	  backlight = {
-	    device = "amdgpu_b12";
-	    format = "B {percent}%";
-	    tooltip = false;
-	  };
-	};
+        "custom/player" = {
+          exec = "playerctl metadata --format='Now playing: {{title}} - {{artist}}' 2>/dev/null || printf 'Nothing playing'";
+          interval = 2;
+          format = "{}";
+          max-length = 70;
+          tooltip = false;
+        };
 
-	pulseaudio = {
-	  format = "V {volume}%";
-	  format-muted = "MUT muted";
-	  scroll-step = 1;
-	  tooltip = false;
-	};
+        # "custom/asus-profile" = {
+        #   backlight = {
+        #     device = "amdgpu_b12";
+        #     format = "B {percent}%";
+        #     tooltip = false;
+        #   };
+        # };
 
-	battery = {
-	  bat = "BAT0";
-	  format = "BAT {capacity}%";
-	  format-charging = "BOLT {capacity}%";
-	  format-plugged = "BOLT {capacity}%";
-	  format-full = ":) MAX";
-	  format-alt = "{time} {power}";
-	  states = {
-	    warning = 50;
-	    critical = 20;
-	  };
-	  tooltip = true;
-	};
+        pulseaudio = {
+          format = "V {volume}%";
+          format-muted = "MUT muted";
+          scroll-step = 1;
+          tooltip = false;
+        };
 
-	bluetooth = {
-	  format = "BT {status}";
-	  format-connected = "BT {device_alias}";
-	  on-click = "kitty bluetui";
-	};
+        battery = {
+          bat = "BAT0";
+          format = "BAT {capacity}%";
+          format-charging = "BOLT {capacity}%";
+          format-plugged = "BOLT {capacity}%";
+          format-full = ":) MAX";
+          format-alt = "{time} {power}";
+          states = {
+            warning = 50;
+            critical = 20;
+          };
+          tooltip = true;
+        };
 
-	memory = {
-	  interval = 5;
-	  format = "RAM {used:0.1f}G";
-	  format-degraded = "RAM {avail:0.1f}G";
-	  states = {
-	    warning = 80;
-	    critical = 95;
-	  };
-	  tooltip = true;
-	};
+        bluetooth = {
+          format = "BT {status}";
+          format-connected = "BT {device_alias}";
+          on-click = "kitty bluetui";
+        };
 
-	"network#wifi" = {
-	  interface = "wlo1";
-	  format-wifi = "W:{signalStrength}% {bitrate} - {ipaddr}";
-	  format-disconnected = "W (·)";
-	  tooltip = true;
-	};
+        memory = {
+          interval = 5;
+          format = "RAM {used:0.1f}G";
+          format-degraded = "RAM {avail:0.1f}G";
+          states = {
+            warning = 80;
+            critical = 95;
+          };
+          tooltip = true;
+        };
 
-	"network#ethernet" = {
-	  interface = "enp3s0";
-	  format-ethernet = "LINK -> {ipaddr}";
-	  format-disconnected = "E (·)";
-	  tooltip = true;
-	};
+        "network#wifi" = {
+          interface = "wlo1";
+          format-wifi = "W:{signalStrength}% {bitrate} - {ipaddr}";
+          format-disconnected = "W (·)";
+          tooltip = true;
+        };
 
-	clock = {
-	  interval = 1;
-	  format = "{:%H:%M:%S %a %d-%m}";
-	  tooltip = false;
-	};
+        "network#ethernet" = {
+          interface = "enp3s0";
+          format-ethernet = "LINK -> {ipaddr}";
+          format-disconnected = "E (·)";
+          tooltip = true;
+        };
+
+        clock = {
+          interval = 1;
+          format = "{:%H:%M:%S %a %d-%m}";
+          tooltip = false;
+        };
       };
     };
   };

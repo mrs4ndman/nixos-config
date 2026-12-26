@@ -3,7 +3,12 @@
 let
   sway-wallpaper = pkgs.writeShellApplication {
     name = "sway-wallpaper";
-    runtimeInputs = with pkgs; [ coreutils findutils procps swaybg ];
+    runtimeInputs = with pkgs; [
+      coreutils
+      findutils
+      procps
+      swaybg
+    ];
     text = ''
       wallpaper_dir="$HOME/Pictures/Backgrounds"
 
@@ -212,11 +217,20 @@ in
         # Resize mode
         "Mod4+Return" = "mode resize";
 
+        # Flameshot
+        "Print" = "exec flameshot";
+
+        # Music controls
+        "XF86AudioPlay" = "exec playerctl play-pause";
+        "XF86AudioStop" = "exec playerctl stop";
+        "XF86AudioNext" = "exec playerctl next";
+        "XF86AudioPrev" = "exec playerctl previous";
+
         # Brightness, LEDs & fan speed
         "XF86MonBrightnessUp" = "exec brightnessctl set 2%+";
         "XF86MonBrightnessDown" = "exec brightnessctl set 2%-";
 
-        "XF86AudioRaiseVolume" = "exec wpctl set-volume -1 1.0 @DEFAULT_AUDIO_SINK@ 5%+";
+        "XF86AudioRaiseVolume" = "exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+";
         "XF86AudioLowerVolume" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
         "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
 
@@ -225,7 +239,6 @@ in
 
         "XF86Launch1" = "exec rog-control-center";
         "XF86Launch4" = "exec asusctl profile next && pkill -RTMIN+8 waybar";
-
 
         # Application shortcuts
         ## Terminal and tmux
@@ -258,7 +271,8 @@ in
 
         ## Session
         "Mod4+Shift+e" = "exec swaymsg exit";
-        "Mod4+Escape" = "exec swaylock --image /home/mrsandman/Pictures/Backgrounds/nix-wallpaper-binary-black.png --scaling fill";
+        "Mod4+Escape" =
+          "exec swaylock --image /home/mrsandman/Pictures/Backgrounds/nix-wallpaper-binary-black.png --scaling fill";
         "Mod4+Shift+Escape" = "exec systemctl suspend";
         "Mod4+Shift+F4" = "exec systemctl poweroff";
 
