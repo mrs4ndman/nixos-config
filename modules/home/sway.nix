@@ -1,5 +1,51 @@
 { pkgs, ... }:
 
+let
+  sway-wallpaper = pkgs.writeShellApplication {
+    name = "sway-wallpaper";
+    runtimeInputs = with pkgs; [ coreutils findutils procps swaybg ];
+    text = ''
+      wallpaper_dir="$HOME/Pictures/Backgrounds"
+
+      case "''${1:-random}" in
+        random)
+          if [[ ! -d "$wallpaper_dir" ]]; then
+            echo "Wallpaper directory not found: $wallpaper_dir" >&2
+            exit 1
+          fi
+
+          wallpaper=$(find "$wallpaper_dir" -type f \
+            \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
+            -print0 | shuf -z -n 1 | tr '\0' '\n')
+
+          if [[ -z "$wallpaper" ]]; then
+            echo "No supported wallpapers found in: $wallpaper_dir" >&2
+            exit 1
+          fi
+          ;;
+        1) wallpaper="$wallpaper_dir/nix-wallpaper-binary-black.png" ;;
+        2) wallpaper="$wallpaper_dir/gatito-wallpaper.png" ;;
+        3) wallpaper="$wallpaper_dir/dark-red-space.jpg" ;;
+        4) wallpaper="$wallpaper_dir/cool-wallpaper-100.png" ;;
+        5) wallpaper="$wallpaper_dir/kirby.png" ;;
+        6) wallpaper="$wallpaper_dir/wallhaven-thinkpad.png" ;;
+        7) wallpaper="$wallpaper_dir/freebsd-red.jpg" ;;
+        *)
+          echo "Usage: sway-wallpaper [random|1|2|3|4|5|6|7]" >&2
+          exit 2
+          ;;
+      esac
+
+      if [[ ! -f "$wallpaper" ]]; then
+        echo "Wallpaper not found: $wallpaper" >&2
+        exit 1
+      fi
+
+      pkill -x swaybg 2>/dev/null || true
+      swaybg --output '*' --mode fill --image "$wallpaper" >/dev/null 2>&1 &
+    '';
+  };
+in
 {
   wayland.windowManager.sway = {
     enable = true;
@@ -200,9 +246,19 @@
         "Mod4+a" = "exec wofi --show drun";
         "Mod4+d" = "exec wofi --show run";
 
+        ## Wallpapers
+        "Mod4+Mod1+1" = "exec ${sway-wallpaper}/bin/sway-wallpaper 1";
+        "Mod4+Mod1+2" = "exec ${sway-wallpaper}/bin/sway-wallpaper 2";
+        "Mod4+Mod1+3" = "exec ${sway-wallpaper}/bin/sway-wallpaper 3";
+        "Mod4+Mod1+4" = "exec ${sway-wallpaper}/bin/sway-wallpaper 4";
+        "Mod4+Mod1+5" = "exec ${sway-wallpaper}/bin/sway-wallpaper 5";
+        "Mod4+Mod1+6" = "exec ${sway-wallpaper}/bin/sway-wallpaper 6";
+        "Mod4+Mod1+7" = "exec ${sway-wallpaper}/bin/sway-wallpaper 7";
+        "Mod4+Mod1+r" = "exec ${sway-wallpaper}/bin/sway-wallpaper random";
+
         ## Session
         "Mod4+Shift+e" = "exec swaymsg exit";
-        "Mod4+Escape" = "exec swaylock";
+        "Mod4+Escape" = "exec swaylock --image /home/mrsandman/Pictures/Backgrounds/nix-wallpaper-binary-black.png --scaling fill";
         "Mod4+Shift+Escape" = "exec systemctl suspend";
         "Mod4+Shift+F4" = "exec systemctl poweroff";
 
@@ -230,6 +286,7 @@
     extraConfig = ''
       floating_modifier Mod4
       exec waybar
+      exec ${sway-wallpaper}/bin/sway-wallpaper random
     '';
   };
 
@@ -240,6 +297,7 @@
     wofi
     swaylock
     swaybg
+    sway-wallpaper
     brightnessctl
     playerctl
     wl-clipboard
