@@ -7,10 +7,13 @@
     gnumake
     gnutar
     neovim
-    nodejs
-    python3
     ripgrep
     tree-sitter
     unzip
+
+    ## LSP Installation / Tooling
+    nodejs
+    python3
+    marksman
   ];
 }

@@ -2,6 +2,7 @@
 
 {
   home.packages = with pkgs; [
+    duf
     wev
     spotify
     # Silly stuff
