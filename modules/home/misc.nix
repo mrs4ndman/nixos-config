@@ -3,8 +3,9 @@
 {
   home.packages = with pkgs; [
     duf
-    wev
+    ncdu
     spotify
+    wev
     # Silly stuff
     cmatrix
     lolcat
