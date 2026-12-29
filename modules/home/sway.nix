@@ -65,9 +65,15 @@ in
         };
       };
 
+      defaultWorkspace = "workspace number 1";
+
       fonts = {
         names = [ "JetBrainsMono Nerd Font" ];
         size = 11.0;
+      };
+
+      focus = {
+        followMouse = "always";
       };
 
       gaps = {

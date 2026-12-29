@@ -1,12 +1,12 @@
-{ ... }:
+{ config, pkgs, ... }:
 
 {
-  # home.packages = with pkgs; [
-  #   rustc
-  #   cargo
-  # ];
-  #
-  # home.sessionPath = [
-  #   "${config.home.homeDirectory}/.cargo/bin"
-  # ];
+  home.packages = with pkgs; [
+    rustup
+    gcc
+  ];
+
+  home.sessionPath = [
+    "${config.home.homeDirectory}/.cargo/bin"
+  ];
 }

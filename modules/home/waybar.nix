@@ -169,7 +169,7 @@ let rose-pine-css = pkgs.fetchurl {
         backlight = {
           device = "amdgpu_b12";
           format = "󰳲 {percent}%";
-          tooltip = false;
+          tooltip = true;
         };
 
         battery = {
@@ -209,6 +209,18 @@ let rose-pine-css = pkgs.fetchurl {
           tooltip = true;
         };
 
+        pulseaudio = {
+          format = " {volume}%";
+          format-muted = "  muted";
+          scroll-step = 1;
+          tooltip = true;
+        };
+
+        tray = {
+          spacing = 10;
+          reverse-direction = true;
+        };
+
         mpris = {
           format = "{status_icon} {title} - {artist}";
           format-paused = "{status_icon} {title} - {artist}";
@@ -226,6 +238,7 @@ let rose-pine-css = pkgs.fetchurl {
           format-wifi = "󱚻 {essid} {signalStrength}%";
           format-disconnected = "󰖪 ";
           tooltip = false;
+          on-click = "kitty wifitui";
         };
 
         "network#ethernet" = {
@@ -233,19 +246,9 @@ let rose-pine-css = pkgs.fetchurl {
           format-ethernet = "󰈀 {ipaddr}";
           format-disconnected = "󰈀 󰈂 ";
           tooltip = false;
+          on-click = "kitty nmtui";
         };
 
-        pulseaudio = {
-          format = " {volume}%";
-          format-muted = "  muted";
-          scroll-step = 1;
-          tooltip = false;
-        };
-
-        tray = {
-          spacing = 10;
-          reverse-direction = true;
-        };
       };
     };
   };
